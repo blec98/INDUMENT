@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulario de contacto y cotización de INDUMENT para consultas técnicas, comerciales y solicitudes de presupuesto.">
+  <title>Contacto y Cotización | INDUMENT</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="topbar">
+      <p>Canal directo para consultas comerciales, cotizaciones y coordinación de trabajos industriales.</p>
+    </div>
+    <div class="container nav-shell">
+      <a class="brand" href="index.html" aria-label="Ir al inicio de INDUMENT">
+        <span class="brand-mark">IN</span>
+        <span>
+          <strong>INDUMENT</strong>
+          <small>Ingeniería y Servicios Industriales</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html" aria-current="page">Contacto y Cotización</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <section class="section page-hero">
+      <div class="container page-hero-shell">
+        <div>
+          <p class="eyebrow">Formulario de contacto</p>
+          <h1>Consulta técnica o cotización para servicios industriales</h1>
+        </div>
+        <p class="page-hero-copy">
+          Completa el formulario y el equipo de INDUMENT registrará tu solicitud para dar respuesta de manera formal y ordenada.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container contact-layout">
+        <aside class="contact-aside">
+          <article class="card info-card">
+            <p class="eyebrow">Canales de atención</p>
+            <h2>INDUMENT</h2>
+            <ul class="contact-data">
+              <li><strong>Correo:</strong> contacto@indument.cl</li>
+              <li><strong>Teléfono:</strong> +56 9 8765 4321</li>
+              <li><strong>Horario:</strong> Lunes a Viernes, 08:30 a 18:00</li>
+              <li><strong>Cobertura:</strong> Proyectos industriales y estructuras metálicas</li>
+            </ul>
+          </article>
+
+          <article class="card info-card">
+            <p class="eyebrow">Qué puedes solicitar</p>
+            <ul class="feature-list">
+              <li>Cotización de mantenimiento o construcción metálica</li>
+              <li>Consulta por trabajos realizados y experiencia</li>
+              <li>Coordinación de visita técnica</li>
+              <li>Solicitud de seguimiento por correo electrónico</li>
+            </ul>
+          </article>
+        </aside>
+
+        <section class="card form-card">
+          <div class="form-heading">
+            <p class="eyebrow">Envío de solicitud</p>
+            <h2>Contacto y Cotización</h2>
+            <p>Todos los campos marcados como obligatorios deben completarse antes de enviar la solicitud.</p>
+          </div>
+
+          <form id="contact-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="rut">RUT</label>
+                <input id="rut" name="rut" type="text" placeholder="12.345.678-5" autocomplete="off" required>
+                <small class="field-hint">Formato chileno, con dígito verificador.</small>
+                <p class="field-error" data-error-for="rut"></p>
+              </div>
+
+              <div class="field">
+                <label for="nombreCompleto">Nombre completo</label>
+                <input id="nombreCompleto" name="nombreCompleto" type="text" placeholder="Ingresa tu nombre y apellido" required>
+                <p class="field-error" data-error-for="nombreCompleto"></p>
+              </div>
+
+              <div class="field">
+                <label for="correo">Correo electrónico</label>
+                <input id="correo" name="correo" type="email" placeholder="nombre@empresa.cl" list="email-suggestions" autocomplete="off" required>
+                <datalist id="email-suggestions"></datalist>
+                <small class="field-hint">Después de escribir el símbolo @ verás dominios de correo frecuentes.</small>
+                <p class="field-error" data-error-for="correo"></p>
+              </div>
+
+              <div class="field">
+                <label for="telefono">Teléfono</label>
+                <div class="phone-field">
+                  <span class="phone-prefix" aria-hidden="true">+56 9</span>
+                  <input id="telefono" name="telefono" type="text" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="12345678" autocomplete="off">
+                </div>
+                <small class="field-hint">Ingresa solo 8 números. El prefijo nacional ya está incluido.</small>
+                <p class="field-error" data-error-for="telefono"></p>
+              </div>
+            </div>
+
+            <fieldset class="field-group">
+              <legend>Quién realiza la solicitud</legend>
+              <div class="choice-row">
+                <label class="choice-card">
+                  <input type="radio" name="tipoCliente" value="particular" checked>
+                  <span>Particular</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="tipoCliente" value="empresa">
+                  <span>Empresa</span>
+                </label>
+              </div>
+              <p class="field-error" data-error-for="tipoCliente"></p>
+            </fieldset>
+
+            <div class="field" id="empresa-field">
+              <label for="nombreEmpresa">Nombre de la empresa</label>
+              <input id="nombreEmpresa" name="nombreEmpresa" type="text" placeholder="Completar si representa a una empresa">
+              <small class="field-hint">Este campo es obligatorio cuando la solicitud la realiza una empresa.</small>
+              <p class="field-error" data-error-for="nombreEmpresa"></p>
+            </div>
+
+            <div class="field">
+              <label for="tipoSolicitud">Tipo de requerimiento</label>
+              <select id="tipoSolicitud" name="tipoSolicitud" required>
+                <option value="">Selecciona una opción</option>
+                <option value="consulta">Consulta</option>
+                <option value="cotizacion">Cotización</option>
+              </select>
+              <p class="field-error" data-error-for="tipoSolicitud"></p>
+            </div>
+
+            <label class="checkbox-row">
+              <input id="recibirNotificaciones" name="recibirNotificaciones" type="checkbox">
+              <span>Quiero recibir notificaciones y seguimiento de esta solicitud por correo.</span>
+            </label>
+
+            <div class="field">
+              <label for="mensaje">Comentario o detalle del servicio</label>
+              <textarea id="mensaje" name="mensaje" rows="6" placeholder="Describe el tipo de trabajo, urgencia, ubicación o alcance de la consulta." required></textarea>
+              <p class="field-error" data-error-for="mensaje"></p>
+            </div>
+
+            <div class="form-actions">
+              <button class="button button-primary" type="submit" id="submit-button">Enviar solicitud</button>
+              <p class="submission-hint">La solicitud quedará registrada y se mostrará una confirmación en pantalla.</p>
+            </div>
+
+            <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-shell">
+      <p>INDUMENT, soluciones industriales para mantenimiento y estructuras metálicas.</p>
+      <p>Proyecto académico Front-End. <span id="current-year"></span></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
