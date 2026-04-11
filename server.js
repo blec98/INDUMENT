@@ -178,7 +178,7 @@ function validatePayload(payload) {
   }
 
   if (!payload.nombreCompleto || payload.nombreCompleto.trim().length < 5) {
-    errors.nombreCompleto = "Ingresa el nombre completo del cliente.";
+    errors.nombreCompleto = "Ingresa tu nombre completo.";
   }
 
   if (!payload.correo || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.correo)) {

@@ -15,6 +15,12 @@ npm.cmd start
 
 El sitio quedará disponible en `http://localhost:3000`.
 
+## Importante Para La Revisión
+
+- Si se abre `index.html` directamente en el navegador, el sitio permite revisar la estructura, el diseño, la navegación y las validaciones visuales del formulario.
+- Para probar el formulario al 100% y verificar el envío con confirmación, se debe ejecutar `npm.cmd start`, ya que el proyecto utiliza el endpoint local `POST /api/contacto`.
+- En otras palabras: el sitio puede visualizarse como páginas HTML estáticas, pero el envío real del formulario requiere que el servidor esté activo.
+
 ## Estructura
 
 - `index.html`: página principal con servicios, trabajos realizados y empresas de respaldo.
