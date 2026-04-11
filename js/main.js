@@ -1,8 +1,11 @@
+/* === AÑO ACTUAL EN EL FOOTER === */
 const yearTarget = document.querySelector("#current-year");
 
 if (yearTarget) {
   yearTarget.textContent = new Date().getFullYear();
 }
+
+/* === UTILIDADES DE RUT === */
 
 function cleanRut(value = "") {
   return value.replace(/[.\-\s]/g, "").toUpperCase();
@@ -22,6 +25,7 @@ function formatRut(value = "") {
   return `${formattedBody}-${verifier}`;
 }
 
+/* Valida RUT chileno usando el algoritmo módulo 11 */
 function validateRut(value = "") {
   const cleaned = cleanRut(value);
 
@@ -46,10 +50,12 @@ function validateRut(value = "") {
   return verifier === expectedVerifier;
 }
 
+/* Elimina todo lo que no sea dígito y limita a 8 caracteres */
 function cleanPhoneDigits(value = "") {
   return value.replace(/\D/g, "").slice(0, 8);
 }
 
+/* === DOMINIOS FRECUENTES PARA AUTOCOMPLETADO DE CORREO === */
 const COMMON_EMAIL_DOMAINS = [
   "gmail.com",
   "hotmail.com",
@@ -59,6 +65,7 @@ const COMMON_EMAIL_DOMAINS = [
   "live.cl"
 ];
 
+/* === FORMULARIO DE CONTACTO === */
 const form = document.querySelector("#contact-form");
 
 if (form) {
@@ -74,6 +81,7 @@ if (form) {
   const getTipoCliente = () =>
     form.querySelector('input[name="tipoCliente"]:checked')?.value || "";
 
+  /* Muestra u oculta el mensaje de error bajo cada campo */
   const setFieldError = (fieldName, message = "") => {
     const target = form.querySelector(`[data-error-for="${fieldName}"]`);
     const field = form.elements[fieldName];
@@ -81,6 +89,7 @@ if (form) {
     if (field && "setAttribute" in field) {
       if (message) {
         field.setAttribute("aria-invalid", "true");
+        field.classList.remove("is-valid");
       } else {
         field.removeAttribute("aria-invalid");
       }
@@ -91,6 +100,19 @@ if (form) {
     }
   };
 
+  /* Muestra confirmación verde bajo el campo RUT cuando es válido */
+  const setRutSuccess = (isValid) => {
+    rutInput.classList.toggle("is-valid", isValid);
+    let successEl = rutInput.parentElement.querySelector(".field-success");
+    if (!successEl) {
+      successEl = document.createElement("span");
+      successEl.className = "field-success";
+      rutInput.parentElement.appendChild(successEl);
+    }
+    successEl.textContent = isValid ? "RUT válido." : "";
+  };
+
+  /* Limpia todos los errores del formulario */
   const clearErrors = () => {
     form.querySelectorAll(".field-error").forEach((errorNode) => {
       errorNode.textContent = "";
@@ -101,6 +123,7 @@ if (form) {
       .forEach((field) => field.removeAttribute("aria-invalid"));
   };
 
+  /* Genera sugerencias de dominio mientras el usuario escribe su correo */
   const updateEmailSuggestions = () => {
     if (!emailInput || !emailSuggestions) {
       return;
@@ -126,6 +149,7 @@ if (form) {
       });
   };
 
+  /* Muestra u oculta el campo de empresa según el tipo de cliente seleccionado */
   const toggleCompanyField = () => {
     const isCompany = getTipoCliente() === "empresa";
 
@@ -133,6 +157,7 @@ if (form) {
     companyInput.toggleAttribute("required", isCompany);
   };
 
+  /* Valida todos los campos y retorna los errores encontrados junto al payload */
   const validateForm = () => {
     const errors = {};
     const formData = new FormData(form);
@@ -183,15 +208,39 @@ if (form) {
     return { errors, payload };
   };
 
+  /* === EVENTOS === */
+
+  /* Formatea el RUT automáticamente y muestra feedback verde si es válido */
   rutInput?.addEventListener("input", () => {
     rutInput.value = formatRut(cleanRut(rutInput.value).slice(0, 9));
+    const isValid = validateRut(rutInput.value);
+    setRutSuccess(isValid);
+    if (isValid) setFieldError("rut", "");
   });
 
   emailInput?.addEventListener("input", updateEmailSuggestions);
 
+  /* Permite solo dígitos en el campo de teléfono */
   phoneInput?.addEventListener("input", () => {
     phoneInput.value = cleanPhoneDigits(phoneInput.value);
   });
+
+  /* Contador de caracteres en el textarea del mensaje */
+  const mensajeInput = form.querySelector("#mensaje");
+  if (mensajeInput) {
+    const MAX_CHARS = 500;
+    const counter = document.createElement("span");
+    counter.className = "char-counter";
+    counter.textContent = `0 / ${MAX_CHARS}`;
+    mensajeInput.parentElement.appendChild(counter);
+
+    mensajeInput.addEventListener("input", () => {
+      const len = mensajeInput.value.length;
+      counter.textContent = `${len} / ${MAX_CHARS}`;
+      counter.classList.toggle("is-warning", len >= MAX_CHARS - 50);
+      if (len > MAX_CHARS) mensajeInput.value = mensajeInput.value.slice(0, MAX_CHARS);
+    });
+  }
 
   form.querySelectorAll('input[name="tipoCliente"]').forEach((radio) => {
     radio.addEventListener("change", toggleCompanyField);
@@ -199,6 +248,7 @@ if (form) {
 
   toggleCompanyField();
 
+  /* === ENVÍO DEL FORMULARIO === */
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     clearErrors();
@@ -252,5 +302,23 @@ if (form) {
       submitButton.disabled = false;
       submitButton.textContent = "Enviar solicitud";
     }
+  });
+}
+/* === MENÚ HAMBURGUESA (mobile) === */
+const navToggle = document.querySelector(".nav-toggle");
+const mainNav = document.querySelector(".main-nav");
+
+if (navToggle && mainNav) {
+  navToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  /* Cierra el menú al hacer clic en un enlace */
+  mainNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mainNav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+    });
   });
 }
