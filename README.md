@@ -33,3 +33,5 @@ El sitio quedará disponible en `http://localhost:3000`.
 - Exige nombre de empresa cuando el solicitante representa a una empresa.
 - Muestra confirmación al usuario.
 - Guarda cada envío en `data/solicitudes.json`.
+
+😺 Bernardo Cárdenas (Blec98)
