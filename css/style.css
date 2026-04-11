@@ -29,16 +29,37 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-color: var(--primary) rgba(217, 104, 45, 0.18);
+  scrollbar-width: thin;
+}
+
+html::-webkit-scrollbar {
+  width: 12px;
+}
+
+html::-webkit-scrollbar-track {
+  background: rgba(217, 104, 45, 0.12);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #c85a22, #ef9f58);
+  border-radius: 999px;
+  border: 2px solid rgba(255, 247, 240, 0.88);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #b94d1d, #e58a3f);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: "Lucida Sans", "Segoe UI", sans-serif;
+  font-family: "Segoe UI", "Lucida Sans", sans-serif;
+  line-height: 1.5;
   color: var(--text);
   background:
-    radial-gradient(circle at top left, rgba(217, 104, 45, 0.16), transparent 28%),
-    radial-gradient(circle at top right, rgba(15, 76, 92, 0.18), transparent 24%),
+    radial-gradient(circle at top left, rgba(217, 104, 45, 0.18), transparent 26%),
+    radial-gradient(circle at top right, rgba(15, 76, 92, 0.2), transparent 24%),
     linear-gradient(180deg, #fbf8f2 0%, var(--bg) 40%, #f4f6f7 100%);
 }
 
@@ -82,7 +103,7 @@ textarea {
 }
 
 .section {
-  padding: 4.75rem 0;
+  padding: 5.25rem 0;
 }
 
 /* Sección con fondo alternado y textura diagonal */
@@ -101,8 +122,8 @@ textarea {
 }
 
 .section-heading {
-  max-width: 720px;
-  margin-bottom: 2rem;
+  max-width: 760px;
+  margin-bottom: 2.5rem;
 }
 
 .section-heading h2,
@@ -112,10 +133,11 @@ textarea {
 .mission-card h2,
 .form-heading h2 {
   margin: 0;
-  font-family: "Trebuchet MS", "Gill Sans", sans-serif;
+  font-family: "Segoe UI", "Trebuchet MS", "Gill Sans", sans-serif;
   color: var(--heading);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .section-heading h2 {
@@ -124,15 +146,18 @@ textarea {
 
 .section-heading p {
   margin: 0.75rem 0 0;
+  font-size: 1.02rem;
   color: var(--text-soft);
   line-height: 1.7;
+  max-width: 60ch;
+  text-wrap: pretty;
 }
 
 .eyebrow {
-  margin: 0 0 0.8rem;
+  margin: 0 0 0.95rem;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--secondary-soft);
 }
@@ -143,16 +168,17 @@ textarea {
   top: 0;
   z-index: 20;
   backdrop-filter: blur(12px);
-  background: rgba(246, 242, 234, 0.72);
+  background: rgba(246, 242, 234, 0.84);
   border-bottom: 1px solid rgba(15, 34, 49, 0.08);
 }
 
 .topbar {
-  padding: 0.7rem 1rem;
+  padding: 0.62rem 1rem;
   background: linear-gradient(90deg, var(--heading), var(--secondary));
   color: rgba(255, 255, 255, 0.88);
   text-align: center;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
 }
 
 .topbar p,
@@ -164,8 +190,8 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1rem 0;
+  gap: 2rem;
+  padding: 1.05rem 0;
 }
 
 .brand {
@@ -208,7 +234,7 @@ textarea {
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.7rem;
+  gap: 0.9rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -218,8 +244,8 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.75rem;
-  padding: 0.75rem 1rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.2rem;
   border-radius: 999px;
   color: var(--heading);
   text-decoration: none;
@@ -242,7 +268,7 @@ textarea {
 
 /* === HERO === */
 .hero {
-  padding-top: 5.5rem;
+  padding-top: 4.75rem;
 }
 
 .hero-grid,
@@ -255,30 +281,38 @@ textarea {
 }
 
 .hero-grid {
-  grid-template-columns: 1.1fr 0.9fr;
-  align-items: center;
+  grid-template-columns: minmax(0, 1.02fr) minmax(360px, 0.98fr);
+  align-items: start;
+  gap: 3.5rem;
 }
 
 .hero h1 {
-  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-size: clamp(2.65rem, 4.6vw, 4.15rem);
+  line-height: 1;
 }
 
 .lead,
 .page-hero-copy {
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   line-height: 1.8;
   color: var(--text-soft);
+  text-wrap: pretty;
 }
 
 .hero-copy {
-  max-width: 620px;
+  max-width: 38rem;
+}
+
+.lead {
+  margin: 1.35rem 0 0;
+  max-width: 58ch;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
-  margin-top: 1.8rem;
+  margin-top: 2rem;
 }
 
 /* === BOTONES === */
@@ -286,11 +320,12 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3rem;
-  padding: 0.85rem 1.3rem;
+  min-height: 3.2rem;
+  padding: 0.95rem 1.5rem;
   border: 0;
   border-radius: 999px;
   font-weight: 700;
+  font-size: 0.98rem;
   cursor: pointer;
   text-decoration: none;
   transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
@@ -314,32 +349,38 @@ textarea {
 }
 
 .button-secondary {
-  background: rgba(15, 76, 92, 0.08);
+  background: rgba(15, 76, 92, 0.1);
   color: var(--secondary);
 }
 
 /* === TARJETAS === */
 .card {
-  background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.62);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 52px rgba(15, 34, 49, 0.1);
 }
 
 .hero-visual {
-  padding: 1.1rem;
+  justify-self: end;
+  max-width: 29rem;
+  padding: 1.2rem;
+  margin-top: 1.6rem;
 }
 
 .hero-image {
   border-radius: calc(var(--radius) - 8px);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
   overflow: hidden;
 }
 
 .hero-note {
-  margin-top: 1rem;
-  padding: 1rem 1.1rem;
-  border-radius: 20px;
-  background: rgba(15, 76, 92, 0.08);
+  margin-top: 1.1rem;
+  padding: 1.15rem 1.2rem;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(15, 76, 92, 0.08), rgba(15, 76, 92, 0.13));
 }
 
 .hero-note p {
@@ -351,14 +392,15 @@ textarea {
 .hero-note strong {
   display: block;
   line-height: 1.5;
+  font-size: 1.02rem;
 }
 
 /* Métricas destacadas del hero */
 .hero-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
-  margin: 2rem 0 0;
+  gap: 1rem;
+  margin: 4.35rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -377,15 +419,16 @@ textarea {
 }
 
 .hero-metrics li {
-  padding: 1rem;
+  padding: 1.15rem 1.1rem;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.86);
   border: 1px solid rgba(15, 34, 49, 0.08);
+  box-shadow: 0 16px 28px rgba(15, 34, 49, 0.06);
 }
 
 .hero-metrics strong {
   display: block;
-  font-size: 1.8rem;
+  font-size: 1.95rem;
   color: var(--heading);
 }
 
@@ -425,7 +468,11 @@ textarea {
 .info-card,
 .form-card,
 .mission-card {
-  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-height: 100%;
+  padding: 1.6rem;
 }
 
 /* Decoración de fondo en tarjetas */
@@ -447,8 +494,10 @@ textarea {
 
 .service-image {
   width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
   border-radius: 18px;
-  margin-bottom: 1rem;
+  margin-bottom: 0.35rem;
 }
 
 .service-card h3,
@@ -458,8 +507,27 @@ textarea {
 .story-card h2,
 .info-card h2 {
   margin: 0;
-  font-family: "Trebuchet MS", "Gill Sans", sans-serif;
+  font-family: "Segoe UI", "Trebuchet MS", "Gill Sans", sans-serif;
   color: var(--heading);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.service-card h3,
+.project-card h3,
+.support-card h3,
+.value-card h3,
+.info-card h2 {
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+}
+
+.story-card h2 {
+  font-size: clamp(1.8rem, 2.4vw, 2.3rem);
+}
+
+.info-card .eyebrow,
+.form-heading .eyebrow {
+  color: var(--primary);
 }
 
 .service-card p,
@@ -474,6 +542,7 @@ textarea {
 .contact-data li {
   color: var(--text-soft);
   line-height: 1.7;
+  margin: 0;
 }
 
 .feature-list,
@@ -513,13 +582,21 @@ textarea {
   align-items: center;
   justify-content: center;
   min-height: 2rem;
-  padding: 0.25rem 0.7rem;
+  padding: 0.35rem 0.8rem;
   border-radius: 999px;
   margin-bottom: 0.8rem;
   background: rgba(15, 76, 92, 0.1);
   color: var(--secondary);
   font-weight: 700;
   font-size: 0.88rem;
+  letter-spacing: 0.02em;
+}
+
+.project-card strong {
+  display: block;
+  margin-top: auto;
+  color: var(--secondary);
+  font-weight: 700;
 }
 
 /* Íconos de empresas de respaldo */
@@ -580,17 +657,24 @@ textarea {
 
 /* === PÁGINA INTERIOR (HERO SECUNDARIO) === */
 .page-hero {
-  padding-top: 4rem;
-  padding-bottom: 2.4rem;
+  padding-top: 3.6rem;
+  padding-bottom: 3.25rem;
 }
 
 .page-hero-shell {
-  grid-template-columns: 1.1fr 0.9fr;
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.88fr);
+  align-items: center;
+  gap: 3.5rem;
 }
 
 .page-hero h1 {
-  font-size: clamp(2.4rem, 4vw, 4rem);
+  font-size: clamp(2.35rem, 3.5vw, 3.5rem);
+}
+
+.page-hero-copy {
+  max-width: 36rem;
+  margin: 0;
+  justify-self: end;
 }
 
 /* === SECCIÓN NOSOTROS === */
@@ -609,32 +693,43 @@ textarea {
 
 /* === FORMULARIO DE CONTACTO === */
 .contact-layout {
-  grid-template-columns: 0.85fr 1.15fr;
+  grid-template-columns: minmax(290px, 0.8fr) minmax(0, 1.2fr);
   align-items: start;
+  gap: 2rem;
 }
 
 .contact-aside {
   display: grid;
-  gap: 1.2rem;
+  gap: 1.35rem;
 }
 
 .form-heading {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
+  max-width: 42rem;
 }
 
 .form-heading h2 {
-  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-size: clamp(2rem, 2.8vw, 3rem);
 }
 
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 0.55rem 1rem;
 }
 
 .field,
 .field-group {
-  margin-bottom: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.form-grid .field {
+  margin-bottom: 0;
+}
+
+.form-grid .field-error {
+  min-height: 0.45rem;
+  margin-top: 0.2rem;
 }
 
 .field label,
@@ -642,6 +737,7 @@ textarea {
   display: block;
   margin-bottom: 0.45rem;
   font-weight: 700;
+  font-size: 0.98rem;
   color: var(--heading);
 }
 
@@ -649,6 +745,7 @@ textarea {
 .field select,
 .field textarea {
   width: 100%;
+  min-height: 3.25rem;
   padding: 0.9rem 1rem;
   border: 1px solid rgba(15, 34, 49, 0.14);
   border-radius: 16px;
@@ -690,6 +787,22 @@ textarea {
   box-shadow: none;
 }
 
+.phone-counter {
+  display: inline-block;
+  margin-top: 0.45rem;
+  color: var(--primary-dark);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.phone-counter[hidden] {
+  display: none !important;
+}
+
+.phone-counter.is-complete {
+  color: var(--success);
+}
+
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
@@ -704,7 +817,7 @@ textarea {
 
 .field textarea {
   resize: vertical;
-  min-height: 11rem;
+  min-height: 9rem;
 }
 
 .field-hint,
@@ -714,6 +827,7 @@ textarea {
   color: var(--text-soft);
   font-size: 0.92rem;
   line-height: 1.5;
+  max-width: 42ch;
 }
 
 /* Mensaje de error por campo */
@@ -727,8 +841,8 @@ textarea {
 
 /* Selector de tipo de cliente (particular / empresa) */
 .field-group {
-  margin: 1.2rem 0 1rem;
-  padding: 1rem;
+  margin: 0.35rem 0 0.55rem;
+  padding: 0.72rem 0.9rem;
   border: 1px solid rgba(15, 34, 49, 0.12);
   border-radius: 20px;
   background: rgba(15, 76, 92, 0.03);
@@ -744,7 +858,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.8rem 1rem;
+  padding: 0.75rem 1rem;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.88);
   border: 1px solid rgba(15, 34, 49, 0.1);
@@ -755,7 +869,7 @@ textarea {
   display: flex;
   align-items: flex-start;
   gap: 0.7rem;
-  margin: 1rem 0 1.2rem;
+  margin: 0.45rem 0 0.65rem;
   color: var(--text);
   line-height: 1.6;
 }
@@ -763,6 +877,20 @@ textarea {
 .checkbox-row input,
 .choice-card input {
   margin-top: 0.2rem;
+}
+
+.policy-block {
+  margin: 0.1rem 0 0.6rem;
+}
+
+.policy-row {
+  margin: 0;
+}
+
+.policy-row a {
+  color: var(--secondary-soft);
+  font-weight: 700;
+  text-underline-offset: 0.16em;
 }
 
 /* Marca el campo empresa como obligatorio cuando corresponde */
@@ -773,10 +901,14 @@ textarea {
 
 .form-actions {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: flex-start;
+  justify-content: flex-start;
   gap: 1rem;
-  margin-top: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.form-card {
+  padding: 1.35rem 1.45rem;
 }
 
 /* Mensaje de confirmación o error tras el envío */
@@ -826,14 +958,70 @@ button:disabled {
 /* Contador de caracteres del textarea */
 .char-counter {
   display: block;
-  margin-top: 0.35rem;
-  font-size: 0.88rem;
+  margin-top: 0.1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
   color: var(--text-soft);
   text-align: right;
+  opacity: 0.85;
+}
+
+.message-field {
+  margin-bottom: 0.2rem;
+}
+
+.message-error {
+  min-height: 0;
+  margin: 0.2rem 0 0;
+  max-width: 24ch;
+  line-height: 1.35;
+  white-space: pre-line;
 }
 
 .char-counter.is-warning {
   color: var(--primary-dark);
+  font-weight: 700;
+}
+
+/* === POLÍTICAS === */
+.policy-layout {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.policy-card {
+  padding: 1.7rem;
+}
+
+.policy-intro {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(232, 240, 239, 0.82));
+}
+
+.policy-card h2 {
+  margin: 0;
+  font-family: "Segoe UI", "Trebuchet MS", "Gill Sans", sans-serif;
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
+  color: var(--heading);
+}
+
+.policy-card p {
+  margin: 0;
+  color: var(--text-soft);
+  line-height: 1.75;
+}
+
+.policy-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--text-soft);
+}
+
+.policy-list li + li {
+  margin-top: 0.55rem;
+}
+
+.policy-date {
+  color: var(--secondary);
   font-weight: 700;
 }
 
@@ -899,6 +1087,18 @@ button:disabled {
   .form-grid {
     grid-template-columns: 1fr;
   }
+
+  .hero-copy,
+  .page-hero-copy {
+    max-width: 42rem;
+    justify-self: start;
+  }
+
+  .hero-visual {
+    justify-self: start;
+    max-width: 32rem;
+    margin-top: 0;
+  }
 }
 
 @media (max-width: 640px) {
@@ -908,6 +1108,19 @@ button:disabled {
 
   .hero {
     padding-top: 4.2rem;
+  }
+
+  .topbar {
+    font-size: 0.82rem;
+  }
+
+  .hero-grid {
+    gap: 2rem;
+  }
+
+  .hero-visual {
+    margin-top: 0;
+    max-width: none;
   }
 
   /* Mostrar botón hamburguesa y ocultar nav por defecto */

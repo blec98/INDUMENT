@@ -11,8 +11,30 @@ function cleanRut(value = "") {
   return value.replace(/[.\-\s]/g, "").toUpperCase();
 }
 
+function sanitizeRutInput(value = "") {
+  const cleaned = cleanRut(value).replace(/[^0-9K]/g, "");
+  let body = "";
+  let verifier = "";
+
+  for (const char of cleaned) {
+    if (/\d/.test(char)) {
+      if (body.length < 8) {
+        body += char;
+      } else if (!verifier) {
+        verifier = char;
+      }
+    }
+
+    if (char === "K" && body.length >= 7 && !verifier) {
+      verifier = char;
+    }
+  }
+
+  return `${body}${verifier}`.slice(0, 9);
+}
+
 function formatRut(value = "") {
-  const cleaned = cleanRut(value);
+  const cleaned = sanitizeRutInput(value);
 
   if (cleaned.length < 2) {
     return cleaned;
@@ -55,6 +77,15 @@ function cleanPhoneDigits(value = "") {
   return value.replace(/\D/g, "").slice(0, 8);
 }
 
+function formatNameCapitalization(value = "") {
+  return value.replace(/\S+/g, (word) => {
+    const firstChar = word.charAt(0).toUpperCase();
+    const rest = word.slice(1).toLowerCase();
+
+    return `${firstChar}${rest}`;
+  });
+}
+
 /* === DOMINIOS FRECUENTES PARA AUTOCOMPLETADO DE CORREO === */
 const COMMON_EMAIL_DOMAINS = [
   "gmail.com",
@@ -71,11 +102,14 @@ const form = document.querySelector("#contact-form");
 if (form) {
   const feedback = document.querySelector("#form-feedback");
   const rutInput = document.querySelector("#rut");
+  const fullNameInput = document.querySelector("#nombreCompleto");
   const emailInput = document.querySelector("#correo");
   const emailSuggestions = document.querySelector("#email-suggestions");
   const phoneInput = document.querySelector("#telefono");
+  const phoneCounter = document.querySelector("#phone-counter");
   const companyField = document.querySelector("#empresa-field");
   const companyInput = document.querySelector("#nombreEmpresa");
+  const policiesInput = document.querySelector("#aceptaPoliticas");
   const submitButton = document.querySelector("#submit-button");
 
   const getTipoCliente = () =>
@@ -153,8 +187,14 @@ if (form) {
   const toggleCompanyField = () => {
     const isCompany = getTipoCliente() === "empresa";
 
+    companyField.hidden = !isCompany;
     companyField.classList.toggle("is-required", isCompany);
     companyInput.toggleAttribute("required", isCompany);
+
+    if (!isCompany) {
+      companyInput.value = "";
+      setFieldError("nombreEmpresa", "");
+    }
   };
 
   /* Valida todos los campos y retorna los errores encontrados junto al payload */
@@ -170,6 +210,7 @@ if (form) {
       nombreEmpresa: formData.get("nombreEmpresa")?.toString().trim() || "",
       tipoSolicitud: formData.get("tipoSolicitud")?.toString() || "",
       recibirNotificaciones: formData.get("recibirNotificaciones") === "on",
+      aceptaPoliticas: formData.get("aceptaPoliticas") === "on",
       mensaje: formData.get("mensaje")?.toString().trim() || ""
     };
 
@@ -178,7 +219,7 @@ if (form) {
     }
 
     if (payload.nombreCompleto.length < 5) {
-      errors.nombreCompleto = "Ingresa el nombre completo del cliente.";
+      errors.nombreCompleto = "Ingresa tu nombre completo.";
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.correo)) {
@@ -201,8 +242,12 @@ if (form) {
       errors.tipoSolicitud = "Selecciona si se trata de una consulta o cotización.";
     }
 
+    if (!payload.aceptaPoliticas) {
+      errors.aceptaPoliticas = "Debes aceptar la Política de Privacidad.";
+    }
+
     if (payload.mensaje.length < 15) {
-      errors.mensaje = "Escribe un comentario de al menos 15 caracteres.";
+      errors.mensaje = "Escribe un comentario de \nal menos 15 caracteres.";
     }
 
     return { errors, payload };
@@ -212,17 +257,48 @@ if (form) {
 
   /* Formatea el RUT automáticamente y muestra feedback verde si es válido */
   rutInput?.addEventListener("input", () => {
-    rutInput.value = formatRut(cleanRut(rutInput.value).slice(0, 9));
+    rutInput.value = formatRut(rutInput.value);
     const isValid = validateRut(rutInput.value);
     setRutSuccess(isValid);
     if (isValid) setFieldError("rut", "");
   });
 
+  fullNameInput?.addEventListener("input", () => {
+    fullNameInput.value = formatNameCapitalization(fullNameInput.value);
+  });
+
   emailInput?.addEventListener("input", updateEmailSuggestions);
 
   /* Permite solo dígitos en el campo de teléfono */
+  const updatePhoneCounter = () => {
+    if (!phoneInput || !phoneCounter) {
+      return;
+    }
+
+    const digits = cleanPhoneDigits(phoneInput.value);
+    const remaining = Math.max(0, 8 - digits.length);
+
+    phoneInput.value = digits;
+    phoneCounter.hidden = digits.length === 0;
+
+    if (digits.length === 0) {
+      phoneCounter.classList.remove("is-complete");
+      return;
+    }
+
+    phoneCounter.textContent =
+      remaining === 0 ? "Número completo" : `Faltan ${remaining} dígitos`;
+    phoneCounter.classList.toggle("is-complete", remaining === 0);
+  };
+
   phoneInput?.addEventListener("input", () => {
-    phoneInput.value = cleanPhoneDigits(phoneInput.value);
+    updatePhoneCounter();
+  });
+
+  policiesInput?.addEventListener("change", () => {
+    if (policiesInput.checked) {
+      setFieldError("aceptaPoliticas", "");
+    }
   });
 
   /* Contador de caracteres en el textarea del mensaje */
@@ -231,12 +307,12 @@ if (form) {
     const MAX_CHARS = 500;
     const counter = document.createElement("span");
     counter.className = "char-counter";
-    counter.textContent = `0 / ${MAX_CHARS}`;
+    counter.textContent = `0/${MAX_CHARS}`;
     mensajeInput.parentElement.appendChild(counter);
 
     mensajeInput.addEventListener("input", () => {
       const len = mensajeInput.value.length;
-      counter.textContent = `${len} / ${MAX_CHARS}`;
+      counter.textContent = `${len}/${MAX_CHARS}`;
       counter.classList.toggle("is-warning", len >= MAX_CHARS - 50);
       if (len > MAX_CHARS) mensajeInput.value = mensajeInput.value.slice(0, MAX_CHARS);
     });
@@ -247,6 +323,7 @@ if (form) {
   });
 
   toggleCompanyField();
+  updatePhoneCounter();
 
   /* === ENVÍO DEL FORMULARIO === */
   form.addEventListener("submit", async (event) => {
@@ -293,6 +370,7 @@ if (form) {
 
       form.reset();
       toggleCompanyField();
+      updatePhoneCounter();
       feedback.textContent = result.message;
       feedback.classList.add("is-success");
     } catch (error) {

@@ -41,10 +41,10 @@
       <div class="container page-hero-shell">
         <div>
           <p class="eyebrow">Formulario de contacto</p>
-          <h1>Consulta técnica o cotización para servicios industriales</h1>
+          <h1>Cotización y contacto para servicios industriales</h1>
         </div>
         <p class="page-hero-copy">
-          Completa el formulario y el equipo de INDUMENT registrará tu solicitud para dar respuesta de manera formal y ordenada.
+          Comparte tu requerimiento y el equipo de INDUMENT registrará la solicitud para coordinar una respuesta formal, clara y ordenada.
         </p>
       </div>
     </section>
@@ -77,8 +77,8 @@
         <section class="card form-card">
           <div class="form-heading">
             <p class="eyebrow">Envío de solicitud</p>
-            <h2>Contacto y Cotización</h2>
-            <p>Todos los campos marcados como obligatorios deben completarse antes de enviar la solicitud.</p>
+            <h2>Solicita tu cotización</h2>
+            <p>Completa los campos obligatorios para registrar correctamente la consulta o la solicitud de presupuesto.</p>
           </div>
 
           <form id="contact-form" novalidate>
@@ -86,7 +86,6 @@
               <div class="field">
                 <label for="rut">RUT</label>
                 <input id="rut" name="rut" type="text" placeholder="12.345.678-5" autocomplete="off" required>
-                <small class="field-hint">Formato chileno, con dígito verificador.</small>
                 <p class="field-error" data-error-for="rut"></p>
               </div>
 
@@ -100,7 +99,6 @@
                 <label for="correo">Correo electrónico</label>
                 <input id="correo" name="correo" type="email" placeholder="nombre@empresa.cl" list="email-suggestions" autocomplete="off" required>
                 <datalist id="email-suggestions"></datalist>
-                <small class="field-hint">Después de escribir el símbolo @ verás dominios de correo frecuentes.</small>
                 <p class="field-error" data-error-for="correo"></p>
               </div>
 
@@ -110,7 +108,7 @@
                   <span class="phone-prefix" aria-hidden="true">+56 9</span>
                   <input id="telefono" name="telefono" type="text" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="12345678" autocomplete="off">
                 </div>
-                <small class="field-hint">Ingresa solo 8 números. El prefijo nacional ya está incluido.</small>
+                <span class="phone-counter" id="phone-counter" aria-live="polite" hidden>Faltan 8 dígitos</span>
                 <p class="field-error" data-error-for="telefono"></p>
               </div>
             </div>
@@ -133,7 +131,6 @@
             <div class="field" id="empresa-field">
               <label for="nombreEmpresa">Nombre de la empresa</label>
               <input id="nombreEmpresa" name="nombreEmpresa" type="text" placeholder="Completar si representa a una empresa">
-              <small class="field-hint">Este campo es obligatorio cuando la solicitud la realiza una empresa.</small>
               <p class="field-error" data-error-for="nombreEmpresa"></p>
             </div>
 
@@ -152,15 +149,22 @@
               <span>Quiero recibir notificaciones y seguimiento de esta solicitud por correo.</span>
             </label>
 
-            <div class="field">
+            <div class="policy-block">
+              <label class="checkbox-row policy-row" for="aceptaPoliticas">
+                <input id="aceptaPoliticas" name="aceptaPoliticas" type="checkbox" required>
+                <span>Acepto la <a href="politicas.html" target="_blank" rel="noopener noreferrer">Política de Privacidad</a></span>
+              </label>
+              <p class="field-error" data-error-for="aceptaPoliticas"></p>
+            </div>
+
+            <div class="field message-field">
               <label for="mensaje">Comentario o detalle del servicio</label>
               <textarea id="mensaje" name="mensaje" rows="6" placeholder="Describe el tipo de trabajo, urgencia, ubicación o alcance de la consulta." required></textarea>
-              <p class="field-error" data-error-for="mensaje"></p>
             </div>
 
             <div class="form-actions">
               <button class="button button-primary" type="submit" id="submit-button">Enviar solicitud</button>
-              <p class="submission-hint">La solicitud quedará registrada y se mostrará una confirmación en pantalla.</p>
+              <p class="field-error message-error" data-error-for="mensaje"></p>
             </div>
 
             <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
